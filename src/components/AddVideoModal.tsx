@@ -72,7 +72,7 @@ export const AddVideoModal: React.FC<AddVideoModalProps> = ({ isOpen, onClose, o
       onClose();
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Yükleme sırasında bir hata oluştu.');
+      setError(err?.message || 'Yükleme sırasında bir hata oluştu.');
       setUploading(false);
     }
   };
@@ -108,19 +108,31 @@ export const AddVideoModal: React.FC<AddVideoModalProps> = ({ isOpen, onClose, o
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-slate-400 mb-1">Kategori</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-dustyPink-500 text-sm"
-            >
-              {CATEGORIES.filter((c) => c !== 'Tümü').map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1">Kategori</label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-dustyPink-500 text-sm"
+              >
+                {CATEGORIES.filter((c) => c !== 'Tümü').map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1">Haber Süresi</label>
+              <input
+                type="text"
+                value={duration}
+                onChange={(e) => setDuration(e.target.value)}
+                placeholder="Örn: 02:30"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-dustyPink-500 text-sm"
+              />
+            </div>
           </div>
 
           <div>
