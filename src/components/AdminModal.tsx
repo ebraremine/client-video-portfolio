@@ -22,21 +22,22 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onLogin
     setError('');
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password: password,
       });
 
-      if (error) {
-        setError('E-posta veya şifre hatalı!');
-      } else {
+      if (authError) {
+        // Supabase'den gelen gerçek hata detayını ekranda gösteriyoruz
+        setError(authError.message);
+      } else if (data) {
         setEmail('');
         setPassword('');
         onLoginSuccess();
         onClose();
       }
-    } catch (err) {
-      setError('Giriş yapılırken bir bağlantı hatası oluştu.');
+    } catch (err: any) {
+      setError(err?.message || 'Giriş yapılırken bir bağlantı hatası oluştu.');
     } finally {
       setLoading(false);
     }
@@ -60,9 +61,9 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onLogin
           <h2 className="text-xl font-bold text-white">Yönetici Girişi</h2>
         </div>
 
-        {/* Hata Mesajı */}
+        {/* Hata Mesajı Kutusu */}
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium">
+          <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium break-words">
             {error}
           </div>
         )}
@@ -77,7 +78,7 @@ export const AdminModal: React.FC<AdminModalProps> = ({ isOpen, onClose, onLogin
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-dustyPink-500 text-sm"
-              placeholder="admin@musteri.com"
+              placeholder="haber26@portfolyo.com"
             />
           </div>
 
